@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resume Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #ececec;
+    }
+
+    .resume-wrapper {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      min-height: 650px;
+    }
+
+    /* COLORS */
+    :root {
+      --primary: #82502f;   /* brown */
+      --light: #f9f3ec;
+      --text-main: #333333;
+      --muted: #777777;
+    }
+
+    /* LEFT PANEL */
+    .left-column {
+      width: 35%;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 40px 30px 40px 40px;
+      position: relative;
+    }
+
+    .left-column::after {
+      content: "";
+      position: absolute;
+      right: -40px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-top: 40px solid transparent;
+      border-bottom: 40px solid transparent;
+      border-left: 40px solid var(--primary);
+    }
+
+    .name-block h1 {
+      font-size: 34px;
+      line-height: 1.1;
+      letter-spacing: 2px;
+    }
+
+    .name-block h1 span {
+      display: block;
+    }
+
+    .tagline {
+      margin-top: 10px;
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #f3e1d2;
+    }
+
+    .photo {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 35px auto 30px;
+      border: 6px solid var(--light);
+    }
+
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .section-title-left {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .profile-text,
+    .education-block {
+      font-size: 12px;
+      line-height: 1.7;
+      color: #f8f0e7;
+    }
+
+    .section {
+      margin-bottom: 25px;
+    }
+
+    .education-block .degree {
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .education-block .school {
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .education-block .year {
+      font-size: 11px;
+      color: #f0d5bf;
+    }
+
+    /* RIGHT PANEL */
+    .right-column {
+      width: 65%;
+      padding: 40px 40px 40px 50px;
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .top-contact {
+      display: flex;
+      justify-content: flex-end;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 35px;
+    }
+
+    .contact-block {
+      text-align: right;
+    }
+
+    .contact-line {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 5px;
+    }
+
+    .contact-icon {
+      width: 20px;
+      text-align: center;
+      font-size: 12px;
+      margin-left: 8px;
+    }
+
+    .contact-text {
+      font-size: 12px;
+    }
+
+    .address {
+      margin-top: 8px;
+      max-width: 260px;
+      margin-left: auto;
+    }
+
+    .section-title-right {
+      font-size: 13px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .experience-role {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .experience-company {
+      font-size: 12px;
+      font-style: italic;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .experience ul {
+      margin-left: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .two-col {
+      display: flex;
+      margin-top: 40px;
+      gap: 40px;
+    }
+
+    .skills,
+    .hobbies {
+      flex: 1;
+    }
+
+    .skill-item {
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .skill-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .skill-name {
+      font-weight: 500;
+    }
+
+    .skill-bar {
+      width: 100%;
+      height: 6px;
+      background: #e6e6e6;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .skill-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 80%;
+    }
+
+    .hobby-tags {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hobby-tag {
+      border: 1px solid var(--primary);
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 16px;
+      text-transform: capitalize;
+    }
+
+    /* SMALL SCREENS */
+    @media (max-width: 800px) {
+      .resume-wrapper {
+        flex-direction: column;
+      }
+      .left-column,
+      .right-column {
+        width: 100%;
+      }
+      .left-column::after {
+        display: none;
+      }
+      .right-column {
+        padding: 30px;
+      }
+      .top-contact {
+        justify-content: flex-start;
+      }
+      .contact-block {
+        text-align: left;
+      }
+      .address {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume-wrapper">
+    <!-- LEFT -->
+    <div class="left-column">
+      <div class="name-block">
+        <h1>
+          <span>SNEHA</span>
+          <span>KORLAHALLI</span>
+        </h1>
+        <div class="tagline">Fresh Graduate</div>
+      </div>
+
+      <div class="photo">
+        <!-- Replace profile.jpg with your own image -->
+        <img src="https://www.bhg.com/thmb/d-JM21gclZXoLI46BqkhRQ1QTh0=/750x0/filters:no_upscale():max_bytes(150000):strip_icc():format(webp)/static.onecms.io__wp-content__uploads__sites__37__2019__04__17201947__purple-forget-me-not-myosotis-cbf3268f-decbace0414c4e2982742b55b9bfd58a.jpg" alt="Profile Photo">
+      </div>
+
+      <div class="section">
+        <div class="section-title-left">Profile</div>
+        <p class="profile-text">
+          Hello! My name is Sneha, and I am an enthusiastic and motivated recent graduate with a Computer Science and Engineering degree. Seeking to leverage my strong academic foundation, internship experiences, and passion for software development to contribute to a dynamic and innovative team.
+        </p>
+      </div>
+
+      <div class="section">
+        <div class="section-title-left">Education</div>
+        <div class="education-block">
+          <div class="degree">Bachelor of Science - Computer Science</div>
+          <div class="school">Dayananda Sagar University</div>
+          <div class="year">2014 - 2017</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="right-column">
+      <div class="top-contact">
+        <div class="contact-block">
+          <div class="contact-line">
+            <span class="contact-text">7019104795</span>
+            <span class="contact-icon">☎</span>
+          </div>
+          <div class="contact-line">
+            <span class="contact-text">snehakorlahalli17@gmail.com</span>
+            <span class="contact-icon">✉</span>
+          </div>
+          <div class="address contact-text">
+            Dayananda Sagar University, Devarakaggalahalli, Harohalli, Kanakapura Road, Bengaluru South Dt. – 562 112
+          </div>
+        </div>
+      </div>
+
+      <div class="experience">
+        <div class="section-title-right">Internship Experience</div>
+        <div class="experience-role">Software Development Intern</div>
+        <div class="experience-company">Studio Shodwe, June 2016 - June 2017</div>
+        <ul>
+          <li>Developed and deployed a web application, improving user interface and functionality.</li>
+          <li>Collaborated with a cross-functional team to troubleshoot and resolve software defects, enhancing overall product quality.</li>
+        </ul>
+      </div>
+
+      <div class="two-col">
+        <!-- SKILLS -->
+        <div class="skills">
+          <div class="section-title-right">Skills</div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Web Development</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Phyto</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">Java</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="skill-item">
+            <div class="skill-header">
+              <span class="skill-name">C++</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- HOBBIES -->
+        <div class="hobbies">
+          <div class="section-title-right">Hobby &amp; Interests</div>
+          <div class="hobby-tags">
+            <div class="hobby-tag">Swimming</div>
+            <div class="hobby-tag">Cycling</div>
+            <div class="hobby-tag">Painting</div>
+            <div class="hobby-tag">Badminton</div>
+            <div class="hobby-tag">Adventure</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
+
